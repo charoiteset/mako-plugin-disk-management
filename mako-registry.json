@@ -1,0 +1,26 @@
+{
+  "format": "mako-registry/1",
+  "name": "Disk management for Mako",
+  "plugins": [
+    {
+      "id": "disk-management",
+      "name": "Disk management",
+      "description": "See which developer caches fill up your Mac, and clean them up with an agent",
+      "homepage": "https://github.com/charoiteset/mako-plugin-disk-management",
+      "publisher": "charoiteset",
+      "key": "ed25519:CC7KsAV1dbTl7gUB0rfO9Tf4jHPgqggnMQYkd6qdlcs",
+      "versions": [
+        {
+          "version": "0.6.0",
+          "api": 2,
+          "url": "https://github.com/charoiteset/mako-plugin-disk-management/releases/download/v0.6.0/disk-management-0.6.0.makoplugin",
+          "sha256": "c6d705b7e57b7db6b6a01b36751d5cf70a55ef2d9af2f1e62355f9f3e2d40d65",
+          "size": 44992,
+          "permissions": [
+            "fs:data"
+          ]
+        }
+      ]
+    }
+  ]
+}
