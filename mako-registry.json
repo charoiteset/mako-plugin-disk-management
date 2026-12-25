@@ -11,6 +11,16 @@
       "key": "ed25519:CC7KsAV1dbTl7gUB0rfO9Tf4jHPgqggnMQYkd6qdlcs",
       "versions": [
         {
+          "version": "0.7.0",
+          "api": 2,
+          "url": "https://github.com/charoiteset/mako-plugin-disk-management/releases/download/v0.7.0/disk-management-0.7.0.makoplugin",
+          "sha256": "14a5f8afaafe6392c5f745109db31856ecfebfa049bf9c1c67e74f271a311c72",
+          "size": 51213,
+          "permissions": [
+            "fs:data"
+          ]
+        },
+        {
           "version": "0.6.0",
           "api": 2,
           "url": "https://github.com/charoiteset/mako-plugin-disk-management/releases/download/v0.6.0/disk-management-0.6.0.makoplugin",

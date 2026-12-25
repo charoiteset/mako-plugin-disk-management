@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { picked } from "./models.mjs";
+import { offerIfAsked, picked } from "./models.mjs";
 
 const run = promisify(execFile);
 const HOME = os.homedir();
@@ -95,7 +95,7 @@ async function startCleaner() {
     const { name = "Find and clean", prompt } = await json(path.join(folder, "in", asked.at(-1)), {});
     for (const n of asked) await fs.rm(path.join(folder, "in", n)); // before starting, so no agent is ever started twice
     const { default_agent: usual } = await json(path.join(DATA, "../gui.json"), {});
-    const chosen = picked(path.join(DATA, "disk-management/settings.json"), "model", null);
+    const chosen = picked("model");
     const request = { agent: chosen?.agent ?? (usual || "claude"), model: chosen?.id ?? "", project: HOME, name, prompt, cols: 120, rows: 36 };
     const { id } = JSON.parse((await run(TOOL, ["api", "call", "open_session", JSON.stringify(request)], { timeout: 60000, maxBuffer: 16 << 20 })).stdout);
     await showChat(id).catch((e) => console.error(new Date().toISOString(), "show", e.stderr || e)); // it's in the sidebar anyway
@@ -111,7 +111,7 @@ async function startCleaner() {
 
 const tell = async () => {}; // the panel looks by itself every 15 seconds
 const VIEW = path.join(FOLDER, "view.json");
-const requests = async () => (await fs.readdir(path.join(FOLDER, "in")).catch(() => [])).filter((n) => n.endsWith(".json") && !n.startsWith("start-"));
+const requests = async () => (await fs.readdir(path.join(FOLDER, "in")).catch(() => [])).filter((n) => n.endsWith(".json") && !/^(start-|models\.)/.test(n));
 async function measure() {
   for (let asked; (asked = await requests()).length;) {
     for (const n of asked) await fs.rm(path.join(FOLDER, "in", n), { force: true });
@@ -127,6 +127,6 @@ async function measure() {
   }
 }
 let busy = true; // measuring can take minutes, and starting an agent doesn't wait for it
-const measuring = measure().finally(() => { busy = false; });
+const measuring = Promise.all([measure(), offerIfAsked()]).finally(() => { busy = false; });
 while (await startCleaner() || busy) await new Promise((done) => setTimeout(done, 300));
 await measuring;

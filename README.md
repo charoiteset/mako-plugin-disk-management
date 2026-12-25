@@ -28,7 +28,7 @@ Update and remove it in Mako, under Settings > Plugins. Its helper follows by it
 
 ## Good to know
 
-- Needs a Mac, Mako 0.32.3 or later, and [Node](https://nodejs.org). The agent is the one you already use in Mako, and you choose its model in the plugin's settings.
+- Needs a Mac, Mako 0.32.3 or later, and [Node](https://nodejs.org). The agent is the one you already use in Mako, and to pick another model, press Command+K and run **Disk management: choose a model**.
 - The plugin only measures. It never deletes anything itself, and the agent is told to wait for your OK.
 - Sizes stay on your Mac, until you start an agent: its prompt holds the names, sizes and paths of the places it's about.
 - Places under 200 MB are left out, and so are caches you moved elsewhere.

@@ -1,4 +1,5 @@
 // Disk management: how much is free, and which known folders take the most. It only looks: it never deletes anything.
+import { chooseModel } from "./models.js";
 import { isReady, setUp, setup } from "./setup.js";
 import { again, ago, ask, follow, lasting, loading, newSession, pace, page, readJson, trouble } from "./panel.js";
 
@@ -63,6 +64,7 @@ function finding(ui, { finding, started }) {
 
 export default {
   activate(mako) {
+    chooseModel(mako, { id: "disk-management", title: "Disk management", icon: "hard-drive", jobs: [{"key": "model", "label": "Model", "about": "For Find and clean, and Clean up. Auto uses the agent and model Mako starts with."}] });
     mako.commands.register("update", () => mako.blocks.reload("places"));
 
     mako.blocks.register("places", lasting({

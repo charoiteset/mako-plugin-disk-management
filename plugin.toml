@@ -1,5 +1,5 @@
 id = "disk-management"
-version = "0.6.0"
+version = "0.7.0"
 publisher = "charoiteset"
 api = 2
 entry = "main.js"
@@ -16,5 +16,12 @@ slots = ["sidebar", "right"]
 id = "update"
 title = "Refresh Disk management"
 
-[contributes.settings]
-model = { type = "select", label = "Model for Find and clean, and Clean up", description = "Auto uses the agent and model Mako starts with.", default = "Auto (as in Mako)", options = ["Auto (as in Mako)", "Haiku", "Sonnet", "Opus", "Fable"] }
+[[contributes.block]]
+id = "models"
+title = "Disk management: model"
+icon = "hard-drive"
+slots = ["tab"]
+
+[[contributes.command]]
+id = "choose-model"
+title = "Disk management: choose a model"

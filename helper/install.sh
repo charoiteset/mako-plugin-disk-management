@@ -57,7 +57,7 @@ plutil -insert Label -string "$label" "$agent"
 plutil -insert ProgramArguments -json '["/bin/sh", "-c"]' "$agent"
 for word in "$start" mako "$here/helper.mjs" "$label" "$log"; do plutil -insert ProgramArguments -string "$word" -append "$agent"; done
 places=""
-for program in node ; do found=$(command -v "$program") && places="$places$(dirname "$found"):"; done
+for program in node  claude codex; do found=$(command -v "$program") && places="$places$(dirname "$found"):"; done
 plutil -insert EnvironmentVariables -dictionary "$agent"
 plutil -insert EnvironmentVariables.PATH -string "$places$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" "$agent"
 plutil -insert StandardOutPath -string "$log" "$agent"
