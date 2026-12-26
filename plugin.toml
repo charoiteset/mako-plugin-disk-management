@@ -1,5 +1,5 @@
 id = "disk-management"
-version = "0.7.0"
+version = "0.7.1"
 publisher = "charoiteset"
 api = 2
 entry = "main.js"
